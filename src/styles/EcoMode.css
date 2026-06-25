@@ -1,0 +1,84 @@
+.eco-mode {
+  padding: 2rem;
+  color: #00e676;
+}
+
+.mode-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.eco-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.eco-card {
+  background: #111;
+  border: 1px solid #1a3a1a;
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.eco-label {
+  font-size: 0.9rem;
+  color: #888;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.eco-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.efficiency-bar {
+  width: 100%;
+  height: 6px;
+  background: #1a3a1a;
+  border-radius: 3px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+
+.efficiency-fill {
+  height: 100%;
+  background: #00e676;
+  width: 0%;
+}
+
+.history-chart {
+  background: #0d0d0d;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  height: 120px;
+  margin-top: 1rem;
+}
+
+.chart-bar {
+  width: 30px;
+  background: #00e676;
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: #000;
+  font-weight: bold;
+}

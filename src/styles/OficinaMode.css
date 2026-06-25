@@ -1,0 +1,53 @@
+.oficina-mode {
+  padding: 2rem;
+  color: #ff6d00;
+}
+
+.diagnostics-status {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.check-engine.on {
+  color: #ff1744;
+}
+
+.check-engine.off {
+  color: #00e676;
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.sensor-item {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.sensor-item span {
+  font-weight: 700;
+  color: #fff;
+  margin-left: 0.5rem;
+}
+
+.obd-placeholder {
+  background: #0d0d0d;
+  border: 1px dashed #444;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  color: #888;
+}
+
+.obd-placeholder .small {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,18 @@
+.trip-card {
+  background: #0a1a2a;
+  border: 1px solid #1a3a5a;
+  border-radius: 12px;
+  padding: 1.2rem;
+  color: #64b5f6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 200px;
+}
+
+.trip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}

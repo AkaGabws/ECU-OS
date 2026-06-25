@@ -1,0 +1,37 @@
+.viagem-mode {
+  padding: 2rem;
+  color: #2196f3;
+}
+
+.trip-weather {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.weather-widget {
+  background: #111;
+  border: 1px solid #1a3a5a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  min-width: 160px;
+}
+
+.weather-icon {
+  font-size: 3rem;
+  display: block;
+}
+
+.weather-temp {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  display: block;
+  margin: 0.3rem 0;
+}
+
+.weather-desc {
+  font-size: 0.9rem;
+  color: #aaa;
+}
