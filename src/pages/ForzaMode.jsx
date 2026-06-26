@@ -1,27 +1,47 @@
-import React from 'react';
-import Speedometer from '../components/Speedometer';
-import GearIndicator from '../components/GearIndicator';
-import RPMBar from '../components/RPMBar';
-import TemperatureCard from '../components/TemperatureCard';
-import BatteryCard from '../components/BatteryCard';
-import mockData from '../data/mockData';
-import '../styles/ForzaMode.css';
+import React, { memo } from 'react';
+import { useCar } from '../contexts/CarContext';
+import Speedometer from '../components/dashboard/Speedometer';
+import CircularRPM from '../components/dashboard/CircularRPM';
+import GearIndicator from '../components/dashboard/GearIndicator';
+import './ForzaMode.css';
 
-const ForzaMode = () => {
-  const { speed, rpm, gear, engineTemp, batteryVoltage } = mockData;
+function ForzaMode() {
+  const car = useCar();
+
   return (
-    <div className="mode-content forza-mode">
-      <div className="speed-gear-container">
-        <Speedometer value={speed} accentColor="#e10600" />
-        <GearIndicator gear={gear} />
-      </div>
-      <RPMBar rpm={rpm} shiftLight={rpm > 6500} />
-      <div className="secondary-cards">
-        <TemperatureCard temp={engineTemp} />
-        <BatteryCard voltage={batteryVoltage} />
+    <div className="forza-mode">
+      <div className="forza-grid">
+        <div className="forza-speed">
+          <Speedometer 
+            value={car.speed} 
+            unit="km/h" 
+            accentColor="#ff0040"
+            maxSpeed={320}
+          />
+        </div>
+        <div className="forza-rpm">
+          <CircularRPM 
+            rpm={car.rpm} 
+            maxRpm={9000} 
+            redline={7500}
+          />
+        </div>
+        <div className="forza-gear">
+          <GearIndicator gear={car.gear} />
+        </div>
+        <div className="forza-info">
+          <div className="forza-stats">
+            <span className="stat-label">Potência</span>
+            <span className="stat-value">450 cv</span>
+            <span className="stat-label">Torque</span>
+            <span className="stat-value">580 Nm</span>
+            <span className="stat-label">0-100</span>
+            <span className="stat-value">3.8s</span>
+          </div>
+        </div>
       </div>
     </div>
   );
-};
+}
 
-export default ForzaMode;
+export default memo(ForzaMode);

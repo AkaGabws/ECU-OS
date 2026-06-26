@@ -1,0 +1,18 @@
+.gear-indicator {
+  text-align: center;
+}
+
+.gear-display {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.gear-label {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-top: 4px;
+}

@@ -1,44 +1,42 @@
-import { useState } from 'react';
-import Sidebar from './components/Sidebar';
-import Dashboard from './pages/Dashboard';
-import ForzaMode from './pages/ForzaMode';
-import EcoMode from './pages/EcoMode';
-import ViagemMode from './pages/ViagemMode';
-import OficinaMode from './pages/OficinaMode';
-import NightMode from './pages/NightMode';
-import Configuracoes from './pages/Configuracoes';
-import BootScreen from './components/BootScreen';
+import React, { Suspense, lazy } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import DashboardLayout from './layouts/DashboardLayout';
+//import BootScreen from './components/BootScreen';
+import { useBoot } from './hooks/useBoot';
 import './App.css';
 
-const App = () => {
-  const [booted, setBooted] = useState(false);
-  const [activeMode, setActiveMode] = useState('dashboard');
+// Lazy loading das páginas
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const ForzaMode = lazy(() => import('./pages/ForzaMode'));
+const EcoMode = lazy(() => import('./pages/EcoMode'));
+const ViagemMode = lazy(() => import('./pages/ViagemMode'));
+const OficinaMode = lazy(() => import('./pages/OficinaMode'));
+const NightMode = lazy(() => import('./pages/NightMode'));
+const Settings = lazy(() => import('./pages/Settings'));
+
+function App() {
+  const { booted, setBooted } = useBoot();
 
   if (!booted) {
-    return <BootScreen onFinish={() => setBooted(true)} />;
+    return <BootScreen onComplete={() => setBooted(true)} />;
   }
 
-  const renderMode = () => {
-    switch (activeMode) {
-      case 'dashboard': return <Dashboard />;
-      case 'forza': return <ForzaMode />;
-      case 'eco': return <EcoMode />;
-      case 'viagem': return <ViagemMode />;
-      case 'oficina': return <OficinaMode />;
-      case 'night': return <NightMode />;
-      case 'config': return <Configuracoes />;
-      default: return <Dashboard />;
-    }
-  };
-
   return (
-    <div className="app-container">
-      <Sidebar activeMode={activeMode} onModeChange={setActiveMode} />
-      <main className="main-content">
-        {renderMode()}
-      </main>
-    </div>
+    <DashboardLayout>
+      <Suspense fallback={<div className="loading-screen">Carregando...</div>}>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/forza" element={<ForzaMode />} />
+          <Route path="/eco" element={<EcoMode />} />
+          <Route path="/viagem" element={<ViagemMode />} />
+          <Route path="/oficina" element={<OficinaMode />} />
+          <Route path="/night" element={<NightMode />} />
+          <Route path="/settings" element={<Settings />} />
+        </Routes>
+      </Suspense>
+    </DashboardLayout>
   );
-};
+}
 
 export default App;

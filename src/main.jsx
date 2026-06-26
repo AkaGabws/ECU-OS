@@ -1,10 +1,25 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App'
-import './index.css'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import { CarProvider } from './contexts/CarContext';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { SettingsProvider } from './contexts/SettingsContext';
+import './styles/global.css';
+import './styles/variables.css';
+import './styles/animations.css';
+import './styles/themes.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+    <BrowserRouter>
+      <SettingsProvider>
+        <ThemeProvider>
+          <CarProvider>
+            <App />
+          </CarProvider>
+        </ThemeProvider>
+      </SettingsProvider>
+    </BrowserRouter>
+  </React.StrictMode>
+);

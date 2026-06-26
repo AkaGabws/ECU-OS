@@ -1,0 +1,74 @@
+/* Tema Dashboard (Padrão) */
+.theme-dashboard {
+  --theme-primary: #e10600;
+  --theme-glow: rgba(225, 6, 0, 0.3);
+  --theme-bg: #0a0a0f;
+}
+
+/* Tema Forza */
+.theme-forza {
+  --theme-primary: #ff0040;
+  --theme-glow: rgba(255, 0, 64, 0.4);
+  --theme-bg: #0a0004;
+}
+
+.theme-forza .card {
+  border-color: rgba(255, 0, 64, 0.2);
+  box-shadow: 0 0 30px rgba(255, 0, 64, 0.1);
+}
+
+/* Tema Eco */
+.theme-eco {
+  --theme-primary: #00ff88;
+  --theme-glow: rgba(0, 255, 136, 0.3);
+  --theme-bg: #000a04;
+}
+
+.theme-eco .card {
+  border-color: rgba(0, 255, 136, 0.2);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+}
+
+/* Tema Viagem */
+.theme-viagem {
+  --theme-primary: #0088ff;
+  --theme-glow: rgba(0, 136, 255, 0.3);
+  --theme-bg: #00040a;
+}
+
+/* Tema Oficina */
+.theme-oficina {
+  --theme-primary: #ff8800;
+  --theme-glow: rgba(255, 136, 0, 0.3);
+  --theme-bg: #0a0400;
+}
+
+/* Tema Night */
+.theme-night {
+  --theme-primary: #64748b;
+  --theme-glow: rgba(100, 116, 139, 0.1);
+  --theme-bg: #0f1117;
+}
+
+.theme-night .card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+}
+
+/* Glassmorphism Base */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+}

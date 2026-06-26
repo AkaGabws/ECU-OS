@@ -1,22 +1,13 @@
-import React from 'react';
-import Speedometer from '../components/Speedometer';
-import GearIndicator from '../components/GearIndicator';
-import mockData from '../data/mockData';
-import '../styles/NightMode.css';
+import React, { memo } from 'react';
+import './NightMode.css';
 
-const NightMode = () => {
-  const { speed, gear } = mockData;
+function NightMode() {
   return (
-    <div className="mode-content night-mode">
-      <div className="night-speed-container">
-        <Speedometer value={speed} unit="km/h" accentColor="#fff" />
-        <GearIndicator gear={gear} />
-      </div>
-      <div className="night-footer">
-        <span>GABRIEL OS</span>
-      </div>
+    <div className="night-mode">
+      <h1>Modo Noturno</h1>
+      <p>Em desenvolvimento...</p>
     </div>
   );
-};
+}
 
-export default NightMode;
+export default memo(NightMode);

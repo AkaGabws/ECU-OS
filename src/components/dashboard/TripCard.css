@@ -1,0 +1,15 @@
+.trip-card .card-content {
+  display: flex;
+  justify-content: center;
+}
+
+.trip-info {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.trip-distance, .trip-consumption {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}

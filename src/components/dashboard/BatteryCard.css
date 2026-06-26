@@ -1,0 +1,16 @@
+.battery-card .card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.battery-voltage {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.battery-status {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
